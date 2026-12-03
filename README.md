@@ -34,9 +34,9 @@ The infrastructure consists of three virtual machines connected through a Virtua
 
 | Machine | Operating System | IP Address | Role |
 |---|---|---|---|
-| Wazuh Server | Ubuntu Server 22.04 | `192.168.56.10` | SIEM, Dashboard and AI Analysis |
-| Victim | Ubuntu 22.04 | `192.168.56.20` | Monitored Machine |
-| Attacker | Kali Linux | `192.168.56.30` | Attack Simulation |
+| Wazuh Server | Ubuntu Server 22.04 | `192.168.100.10` | SIEM, Dashboard and AI Analysis |
+| Victim | Ubuntu 22.04 | `192.168.100.20` | Monitored Machine |
+| Attacker | Kali Linux | `192.168.100.30` | Attack Simulation |
 
 ### Architecture Diagram
 
