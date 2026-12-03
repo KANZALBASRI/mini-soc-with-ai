@@ -42,7 +42,7 @@ The infrastructure consists of three virtual machines connected through a Virtua
 
 <!-- Add your architecture diagram here -->
 
-![Mini-SOC Architecture](docs/architecture/network-topology.png)
+![Mini-SOC Architecture](docs/architecture/network-topology.jpng)
 
 ##  Technologies & Tools
 
@@ -69,7 +69,7 @@ The Mini-SOC follows a security monitoring and response workflow:
 
 ### Detection Workflow
 
-![Detection Workflow](docs/architecture/workflow.png)
+![Detection Workflow](docs/architecture/workflow.jpng)
 
 ##  Attack Scenarios
 
