@@ -1,0 +1,15 @@
+
+
+```txt
+# Core dependencies
+# Python standard library is sufficient for the initial rule-based implementation.
+
+# Optional: Data processing
+pandas>=2.2,<4.0
+numpy>=2.0,<3.0
+
+# Optional: Machine learning (for future development)
+scikit-learn>=1.5,<2.0
+```
+
+
