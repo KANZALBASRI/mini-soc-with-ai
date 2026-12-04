@@ -43,9 +43,9 @@ The proposed laboratory contains three virtual machines.
 
 | VM | Role | Operating system | Lab-network address |
 |---|---|---|---|
-| `kali-attacker` | Controlled attack simulation using Nmap, Nikto and Hydra | Kali Linux | `192.168.100.30/24` |
-| `wazuh-server` | Wazuh Manager, Indexer, Dashboard, local Wazuh Agent and Python AI module | Ubuntu Server 22.04 | `192.168.100.10/24` |
-| `victim` | Monitored endpoint, Apache, SSH and Wazuh Agent | Ubuntu Server 22.04 | `192.168.100.20/24` |
+| `kali-attacker` | Controlled attack simulation using Nmap, Nikto and Hydra | Kali Linux | `192.168.122.198/24` |
+| `wazuh-server` | Wazuh Manager, Indexer, Dashboard, local Wazuh Agent and Python AI module | Ubuntu Server 22.04 | `192.168.122.10/24` |
+| `victim` | Monitored endpoint, Apache, SSH and Wazuh Agent | Ubuntu Server 22.04 | `192.168.122.20/24` |
 
 These addresses are proposed static addresses, not detected or configured addresses.
 
@@ -109,7 +109,7 @@ Create a separate libvirt network named `mini-soc-lab`.
 |---|---|
 | Network name | `mini-soc-lab` |
 | Network type | Isolated |
-| Subnet | `192.168.100.0/24` |
+| Subnet | `192.168.122.0/24` |
 | Forwarding | Disabled |
 | NAT | Disabled |
 
@@ -117,9 +117,9 @@ Static IP allocation:
 
 | VM | Lab IP |
 |---|---|
-| Wazuh Server | `192.168.100.10` |
-| Victim | `192.168.100.20` |
-| Kali Attacker | `192.168.100.30` |
+| Wazuh Server | `192.168.122.10` |
+| Victim | `192.168.122.20` |
+| Kali Attacker | `192.168.122.198` |
 
 The isolated network is used for:
 - Wazuh Agent communication.
