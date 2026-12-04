@@ -181,7 +181,7 @@ A simplified example of an input event:
     "id": "001"
   },
   "data": {
-    "srcip": "192.168.122.30",
+    "srcip": "192.168.122.198",
     "dstuser": "soc-test"
   },
   "decoder": {
@@ -205,7 +205,7 @@ Example:
   "alert_id": "100100",
   "attack_type": "SSH Brute Force",
   "risk_level": "High",
-  "source_ip": "192.168.122.30",
+  "source_ip": "192.168.122.198",
   "affected_agent": "victime",
   "explanation": "Repeated SSH authentication failures were associated with the same source IP.",
   "recommendation": "Investigate the source IP and review authentication logs.",

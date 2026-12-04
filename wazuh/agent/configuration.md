@@ -12,8 +12,8 @@ This document describes the installation, configuration and enrollment of the Wa
 | Virtualization | KVM/QEMU with virt-manager |
 | Hostname | victime |
 | Operating system | Ubuntu 22.04 LTS |
-| Planned lab IP | `192.168.56.20` |
-| Wazuh server | `192.168.56.10` |
+| Planned lab IP | `192.168.122.20` |
+| Wazuh server | `192.168.122.10` |
 | Network | Isolated libvirt network |
 | Allocated memory | 2 GB |
 | Role | Monitored endpoint |
@@ -40,7 +40,7 @@ Confirm that the victim uses the expected lab address.
 Test connectivity to the Wazuh server:
 
 ```bash
-ping -c 4 192.168.56.10
+ping -c 4 192.168.122.10
 ```
 
 A successful response confirms basic IP connectivity.
@@ -55,8 +55,8 @@ The Wazuh agent requires the following server ports:
 Check connectivity to these ports:
 
 ```bash
-nc -zv 192.168.56.10 1514
-nc -zv 192.168.56.10 1515
+nc -zv 192.168.122.10 1514
+nc -zv 192.168.122.10 1515
 ```
 
 If `nc` is unavailable, install it:
@@ -148,7 +148,7 @@ Select a compatible agent package version if necessary.
 Install the agent and specify the Wazuh manager address and agent name:
 
 ```bash
-sudo env WAZUH_MANAGER="192.168.56.10" \
+sudo env WAZUH_MANAGER="192.168.122.10" \
 WAZUH_AGENT_NAME="victime" \
 apt-get install -y wazuh-agent
 ```
@@ -180,7 +180,7 @@ Locate the `<client>` section and verify that it contains the correct manager ad
 ```xml
 <client>
   <server>
-    <address>192.168.56.10</address>
+    <address>192.168.122.10</address>
     <port>1514</port>
     <protocol>tcp</protocol>
   </server>
@@ -260,7 +260,7 @@ The victim should appear in the list with the name `victime` and an active statu
 Open the Wazuh dashboard:
 
 ```text
-https://192.168.56.10
+https://192.168.122.10
 ```
 
 Navigate to:
@@ -325,9 +325,9 @@ sudo grep -A5 '<client>' /var/ossec/etc/ossec.conf
 Test connectivity:
 
 ```bash
-ping -c 4 192.168.56.10
-nc -zv 192.168.56.10 1514
-nc -zv 192.168.56.10 1515
+ping -c 4 192.168.122.10
+nc -zv 192.168.122.10 1514
+nc -zv 192.168.122.10 1515
 ```
 
 Verify that the Wazuh manager is running and that the required ports are listening.

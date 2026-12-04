@@ -8,7 +8,7 @@
 #   attacks/web-scan/nikto.md
 #   attacks/brute-force/hydra.md
 #
-# Safety: hardcoded default target is the lab's Host-Only victim address. The script refuses to run
+# Safety: hardcoded default target is the lab's an isolated libvirt network (mini-soc-lab, 192.168.122.0/24) victim address. The script refuses to run
 # against any other address unless explicitly overridden with --i-understand-the-scope, to reduce the
 # chance of accidentally scanning or brute-forcing a host outside the isolated lab.
 #
@@ -38,7 +38,7 @@ Usage: $0 [--all] [--nmap] [--nikto] [--hydra] [--target IP]
   --nmap    Run only the Nmap reconnaissance scenario
   --nikto   Run only the Nikto web-scan scenario
   --hydra   Run only the Hydra SSH brute-force scenario
-  --target  Victim IP address (default: ${TARGET}, the lab's Host-Only victim)
+  --target  Victim IP address (default: ${TARGET}, the lab's KVM/QEMU, Virtual Machine Manager (virt-manager victim)
 
 This script is for use inside the isolated Mini-SOC lab network only.
 EOF

@@ -16,10 +16,10 @@ Role	Wazuh central components (manager, indexer and dashboard)
 The other lab machines are:
 Machine	IP address	Role
 victime	192.168.122.20	Monitored Ubuntu endpoint
-kali-attack	192.168.122.30	Security testing machine
+kali-attack	192.168.122.198	Security testing machine
 
 
-The Wazuh server and monitored endpoint must be able to communicate over the Host-Only network. Internet access is also required during installation to download packages.
+The Wazuh server and monitored endpoint must be able to communicate over the Isolated libvirt network (mini-soc-lab). Internet access is also required during installation to download packages.
 2. Architecture overview
 For this lab, the Wazuh central components are installed on one machine using the Wazuh all-in-one installation assistant:
 - Wazuh server (manager): receives and analyzes events sent by agents, applies detection rules and generates alerts.
@@ -38,7 +38,7 @@ Check the operating system and network configuration:
 lsb_release -a
 ip -br address
 ip route
-Confirm that the server uses the expected Host-Only address, 192.168.122.10. If the address is different, correct the VM network configuration before continuing.
+Confirm that the server uses the expectedIsolated libvirt network (mini-soc-lab) address, 192.168.122.10. If the address is different, correct the VM network configuration before continuing.
 
 Check connectivity to the victim:
 ping -c 4 192.168.122.20
@@ -74,7 +74,7 @@ sudo journalctl -u wazuh-dashboard -n 50 --no-pager
 Check that the dashboard is listening on TCP port 443:
 sudo ss -tulpn | grep ':443'
 6. Access the Wazuh dashboard
-From a browser on a machine that can reach the Host-Only network, open:
+From a browser on a machine that can reach the Isolated libvirt network (mini-soc-lab), open:
 https://192.168.122.10
 Sign in with the admin username and the generated password shown by the installation assistant.
 
