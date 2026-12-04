@@ -1,0 +1,15 @@
+# HTTP requests and API communication
+requests
+
+# Data processing
+numpy
+pandas
+
+# Machine learning
+scikit-learn
+
+# Model serialization
+joblib
+
+# Environment configuration
+python-dotenv
