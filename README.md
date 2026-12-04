@@ -30,13 +30,13 @@ The main objectives of this project are:
 
 ##  System Architecture
 
-The infrastructure consists of three virtual machines connected through a VirtualBox Host-Only network.
+The infrastructure consists of three virtual machines running on KVM/QEMU and managed with Virtual Machine Manager (virt-manager), connected through the default libvirt NAT network (virbr0, 192.168.122.0/24).
 
 | Machine | Operating System | IP Address | Role |
 |---|---|---|---|
 | Wazuh Server | Ubuntu Server 22.04 | `192.168.122.10` | SIEM, Dashboard and AI Analysis |
 | Victim | Ubuntu 22.04 | `192.168.122.20` | Monitored Machine |
-| Attacker | Kali Linux | `192.168.122.30` | Attack Simulation |
+| Attacker | Kali Linux | `192.168.122.198` | Attack Simulation |
 
 ### Architecture Diagram
 
@@ -50,7 +50,7 @@ The infrastructure consists of three virtual machines connected through a Virtua
 |---|---|
 | SIEM | Wazuh |
 | Operating Systems | Ubuntu Server, Ubuntu Desktop, Kali Linux |
-| Virtualization | VirtualBox |
+| Virtualization |KVM/QEMU, Virtual Machine Manager (virt-manager)|
 | Artificial Intelligence | Python, Machine Learning |
 | Attack Simulation | Nmap, Nikto, Hydra |
 | Security Framework | MITRE ATT&CK |

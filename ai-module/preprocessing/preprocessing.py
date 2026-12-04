@@ -13,8 +13,8 @@ Expected raw alert shape (fields actually used from each JSON object):
 {
   "timestamp": "2024-05-01T12:34:56.000+0000",
   "rule": {"id": "100040", "level": 10, "description": "...", "groups": ["mini_soc", "brute_force"]},
-  "agent": {"id": "001", "name": "victime", "ip": "192.168.56.20"},
-  "data": {"srcip": "192.168.56.30"},          # not always present
+  "agent": {"id": "001", "name": "victime", "ip": "192.168.122.20"},
+  "data": {"srcip": "192.168.122.198"},          # not always present
   "full_log": "..."                             # raw log line, not always present
 }
 Alerts missing required fields are dropped and counted, not silently ignored.

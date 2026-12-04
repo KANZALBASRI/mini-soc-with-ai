@@ -53,9 +53,9 @@ The Mini-SOC architecture is based on three principal virtual machines:
 
 | Machine | Operating System | IP Address | Role |
 |---|---|---|---|
-| Wazuh Server | Ubuntu Server 22.04 | 192.168.122.10 | SIEM and centralized monitoring |
-| Victim | Ubuntu 22.04 | 192.168.122.20 | Monitored endpoint |
-| Attacker | Kali Linux | 192.168.122.30 | Attack simulation |
+| Wazuh Server | Ubuntu Server 24.04 | 192.168.122.10 | SIEM and centralized monitoring |
+| Victim | Ubuntu 24.04 | 192.168.122.20 | Monitored endpoint |
+| Attacker | Kali Linux | 192.168.122.198 | Attack simulation |
 
 The machines communicate through a virtual network.
 

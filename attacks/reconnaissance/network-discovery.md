@@ -12,7 +12,7 @@ All activities are performed within an authorized virtual laboratory.
 
 | Machine | Operating System | IP Address | Role |
 |---|---|---|---|
-| Attacker | Kali Linux | 192.168.122.30 | Network scanning |
+| Attacker | Kali Linux | 192.168.122.198 | Network scanning |
 | Victim | Ubuntu 22.04 | 192.168.122.20 | Target machine |
 | Wazuh Server | Ubuntu Server 22.04 | 192.168.122.10 | Security monitoring |
 

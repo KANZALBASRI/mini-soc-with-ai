@@ -17,11 +17,11 @@
 #   ./generate-test-events.sh --nmap
 #   ./generate-test-events.sh --nikto
 #   ./generate-test-events.sh --hydra
-#   ./generate-test-events.sh --all --target 192.168.56.20   # explicit lab target
+#   ./generate-test-events.sh --all --target 192.168.122.20   # explicit lab target
 
 set -uo pipefail
 
-TARGET="192.168.56.20"
+TARGET="192.168.122.20"
 RESULTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/results"
 RUN_NMAP=0
 RUN_NIKTO=0

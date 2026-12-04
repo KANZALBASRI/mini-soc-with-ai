@@ -9,14 +9,14 @@
 # Usage:
 #   sudo ./check-services.sh                # defaults to --role server
 #   sudo ./check-services.sh --role victim
-#   sudo ./check-services.sh --role server --wazuh-ip 192.168.56.10
-#   sudo ./check-services.sh --role victim --victim-ip 192.168.56.20
+#   sudo ./check-services.sh --role server --wazuh-ip 192.168.122.10
+#   sudo ./check-services.sh --role victim --victim-ip 192.168.122.20
 
 set -uo pipefail
 
 ROLE="server"
-WAZUH_IP="192.168.56.10"
-VICTIM_IP="192.168.56.20"
+WAZUH_IP="192.168.122.10"
+VICTIM_IP="192.168.122.20"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in

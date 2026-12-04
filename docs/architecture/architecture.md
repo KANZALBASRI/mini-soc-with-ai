@@ -44,8 +44,8 @@ The proposed laboratory contains three virtual machines.
 | VM | Role | Operating system | Lab-network address |
 |---|---|---|---|
 | `kali-attacker` | Controlled attack simulation using Nmap, Nikto and Hydra | Kali Linux | `192.168.122.198/24` |
-| `wazuh-server` | Wazuh Manager, Indexer, Dashboard, local Wazuh Agent and Python AI module | Ubuntu Server 22.04 | `192.168.122.10/24` |
-| `victim` | Monitored endpoint, Apache, SSH and Wazuh Agent | Ubuntu Server 22.04 | `192.168.122.20/24` |
+| `wazuh-server` | Wazuh Manager, Indexer, Dashboard, local Wazuh Agent and Python AI module | Ubuntu Server 24.04 | `192.168.122.10/24` |
+| `victim` | Monitored endpoint, Apache, SSH and Wazuh Agent | Ubuntu Server 24.04 | `192.168.122.20/24` |
 
 These addresses are proposed static addresses, not detected or configured addresses.
 

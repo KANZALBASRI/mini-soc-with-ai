@@ -12,7 +12,7 @@ All experiments are conducted within an isolated virtual laboratory for educatio
 
 | Machine | Operating System | IP Address | Role |
 |---|---|---|---|
-| Attacker | Kali Linux | 192.168.122.30 | Attack simulation |
+| Attacker | Kali Linux | 192.168.122.198 | Attack simulation |
 | Victim | Ubuntu 22.04 | 192.168.122.20 | Target machine |
 | Wazuh Server | Ubuntu Server 22.04 | 192.168.122.10 | Security monitoring |
 

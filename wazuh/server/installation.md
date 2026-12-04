@@ -6,17 +6,17 @@ Implementation status: This is the installation procedure for the lab. Keep scre
 Parameter	Value
 Hostname	wazuh-server
 Operating system	Ubuntu Server 22.04 LTS
-IP address	192.168.56.10
-Network	VirtualBox Host-Only
-Network range	192.168.56.0/24
+IP address	192.168.122.10
+Network KVM/QEMU, Virtual Machine Manager (virt-manager)
+Network range	192.168.122.0/24
 Allocated memory	4 GB
 Role	Wazuh central components (manager, indexer and dashboard)
 
 
 The other lab machines are:
 Machine	IP address	Role
-victime	192.168.56.20	Monitored Ubuntu endpoint
-kali-attack	192.168.56.30	Security testing machine
+victime	192.168.122.20	Monitored Ubuntu endpoint
+kali-attack	192.168.122.30	Security testing machine
 
 
 The Wazuh server and monitored endpoint must be able to communicate over the Host-Only network. Internet access is also required during installation to download packages.
@@ -38,10 +38,10 @@ Check the operating system and network configuration:
 lsb_release -a
 ip -br address
 ip route
-Confirm that the server uses the expected Host-Only address, 192.168.56.10. If the address is different, correct the VM network configuration before continuing.
+Confirm that the server uses the expected Host-Only address, 192.168.122.10. If the address is different, correct the VM network configuration before continuing.
 
 Check connectivity to the victim:
-ping -c 4 192.168.56.20
+ping -c 4 192.168.122.20
 A successful ping confirms basic IP connectivity; it does not by itself verify that Wazuh ports are reachable.
 4. Install Wazuh central components
 The all-in-one installation assistant installs and configures the Wazuh server, indexer and dashboard on the same host.
@@ -75,7 +75,7 @@ Check that the dashboard is listening on TCP port 443:
 sudo ss -tulpn | grep ':443'
 6. Access the Wazuh dashboard
 From a browser on a machine that can reach the Host-Only network, open:
-https://192.168.56.10
+https://192.168.122.10
 Sign in with the admin username and the generated password shown by the installation assistant.
 
 The browser may display a certificate warning because the installation uses a self-signed certificate. For this isolated lab, verify that the address is the expected server before proceeding. Do not treat this warning as evidence that the dashboard is unavailable.
@@ -90,7 +90,7 @@ Port	Protocol	Purpose
 55000	TCP	Wazuh server API; administrative/API access
 
 
-The agent on 192.168.56.20 must be able to reach the Wazuh server on the agent communication and enrollment ports when enrollment is used. The dashboard should be accessed only from trusted lab machines.
+The agent on 192.168.122.20 must be able to reach the Wazuh server on the agent communication and enrollment ports when enrollment is used. The dashboard should be accessed only from trusted lab machines.
 8. Troubleshooting
 A central service is not active
 Inspect the service status and recent logs:
@@ -102,14 +102,14 @@ Check that the dashboard service is running and listening:
 sudo systemctl status wazuh-dashboard
 sudo ss -tulpn | grep ':443'
 Then verify connectivity from the client machine:
-ping -c 4 192.168.56.10
-Also verify that the client has an interface connected to the same VirtualBox Host-Only network.
+ping -c 4 192.168.122.10
+Also verify that the client has an interface connected to the same KVM/QEMU, Virtual Machine Manager (virt-manager).
 The agent cannot connect to the server
 Check the server and victim IP addresses, then test connectivity from the victim:
-ping -c 4 192.168.56.10
+ping -c 4 192.168.122.10
 Check whether the required ports are listening on the server:
 sudo ss -tulpn | grep -E ':(1514|1515)\b'
-Confirm that the agent configuration points to 192.168.56.10. Agent-side installation and troubleshooting are covered in the agent documentation.
+Confirm that the agent configuration points to 192.168.122.10. Agent-side installation and troubleshooting are covered in the agent documentation.
 9. Evidence to add
 Save relevant screenshots in [](../../docs/screenshots/) and reference them here when available.
 
